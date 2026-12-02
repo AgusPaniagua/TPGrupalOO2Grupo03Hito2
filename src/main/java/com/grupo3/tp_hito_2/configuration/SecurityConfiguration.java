@@ -36,6 +36,10 @@ public class SecurityConfiguration {
 				.authorizeHttpRequests(auth -> {
 					auth.requestMatchers("/css/*", "/assets/*", "/js/*", "/vendor/bootstrap/css/*",
 							"/vendor/jquery/*", "/vendor/bootstrap/js/*").permitAll();
+					// Swagger / OpenAPI
+					auth.requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll();
+					// API REST del Hito 3
+					auth.requestMatchers("/api/**").permitAll();
                     auth.requestMatchers("/","/index","/festivales","/login").permitAll();
                     auth.requestMatchers("/admin/**").hasRole("ADMIN");
 					auth.requestMatchers("/festivales/*/unidades-de-venta","/unidades-de-venta").hasRole("ADMIN");
