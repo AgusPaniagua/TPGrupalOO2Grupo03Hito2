@@ -11,6 +11,8 @@ import com.grupo3.tp_hito_2.entities.*;
 import com.grupo3.tp_hito_2.repositories.*;
 import com.grupo3.tp_hito_2.services.IUnidadDeVentaService;
 
+import java.util.List;
+
 @Service
 public class UnidadApiService {
 
@@ -68,5 +70,12 @@ public class UnidadApiService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Código único o patente ya existentes");
         }
         return unidadService.convertirADTO(unidad);
+    }
+    //--------------------------GET END POINT HITO 3--------------------------------
+    @Transactional(readOnly = true)
+    public List<UnidadDeVentaDTO> filtrar(Long festivalId, String nombre,
+                                          Double superficieMin, Double superficieMax) {
+        return unidadRepository.filtrar(festivalId, nombre, superficieMin, superficieMax)
+                .stream().map(unidadService::convertirADTO).toList();
     }
 }
