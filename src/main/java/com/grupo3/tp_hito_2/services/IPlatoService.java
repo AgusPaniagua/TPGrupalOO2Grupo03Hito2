@@ -25,4 +25,8 @@ public interface IPlatoService {
     Plato registrarPlato(PlatoDTO platoDTO, String username);
 
     PlatoDTO obtenerPlatoEstrella(Long idUnidad, Long idFestival);
+
+    PlatoDTO crear(PlatoDTO platoDTO);
+
+    List<PlatoDTO> filtrar(String nombre, Double precioMin, Double precioMax);
 } 

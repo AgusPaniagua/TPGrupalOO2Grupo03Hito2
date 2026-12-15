@@ -3,6 +3,7 @@ package com.grupo3.tp_hito_2.services.implementation;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.modelmapper.ModelMapper;
 
@@ -13,6 +14,7 @@ import com.grupo3.tp_hito_2.repositories.IUnidadDeVentaRepository;
 import com.grupo3.tp_hito_2.services.IPlatoService;
 
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.grupo3.tp_hito_2.dtos.PlatoDTO;
 import com.grupo3.tp_hito_2.entities.Festival;
@@ -35,11 +37,11 @@ public class PlatoService implements IPlatoService {
     private final ModelMapper modelMapper;
 
     public PlatoService(IPlatoRepository platoRepository, IUnidadDeVentaRepository unidadDeVentaRepository,
-            IFestivalRepository festivalRepository, IPedidoRepository pedidoRepository,ModelMapper modelMapper) {
+            IFestivalRepository festivalRepository, IPedidoRepository pedidoRepository, ModelMapper modelMapper) {
         this.platoRepository = platoRepository;
         this.unidadDeVentaRepository = unidadDeVentaRepository;
-        this.festivalRepository=festivalRepository;
-        this.pedidoRepository=pedidoRepository;
+        this.festivalRepository = festivalRepository;
+        this.pedidoRepository = pedidoRepository;
         this.modelMapper = modelMapper;
     }
 
@@ -123,14 +125,38 @@ public class PlatoService implements IPlatoService {
 
     @Override
     @Transactional(readOnly = true)
-    public PlatoDTO obtenerPlatoEstrella(Long idUnidad, Long idFestival){
-        Festival festival = festivalRepository.findById(idFestival).orElseThrow(()
-            -> new RuntimeException("Festival no encontrado"));
-        List<Plato> platos = pedidoRepository.buscarPlatosOrdenadosPorCantidad(idUnidad, idFestival, festival.getFechaInicio(), festival.getFechaFin());
-        if(platos.isEmpty()){
+    public PlatoDTO obtenerPlatoEstrella(Long idUnidad, Long idFestival) {
+        Festival festival = festivalRepository.findById(idFestival)
+                .orElseThrow(() -> new RuntimeException("Festival no encontrado"));
+        List<Plato> platos = pedidoRepository.buscarPlatosOrdenadosPorCantidad(idUnidad, idFestival,
+                festival.getFechaInicio(), festival.getFechaFin());
+        if (platos.isEmpty()) {
             return null;
         }
         return modelMapper.map(platos.get(0), PlatoDTO.class);
+    }
+
+    @Override
+    public PlatoDTO crear(PlatoDTO dto) {
+        Plato plato = new Plato(dto.getNombre(), dto.getPrecio(), dto.getCostoDeProduccion());
+
+        if (dto.getIdUnidadDeVenta() != null) {
+            UnidadDeVenta unidad = unidadDeVentaRepository.findById(dto.getIdUnidadDeVenta())
+                    .orElseThrow(() -> new ResponseStatusException(
+                            HttpStatus.NOT_FOUND,
+                            "No existe la unidad de venta con id " + dto.getIdUnidadDeVenta()));
+            plato.setUnidadDeVenta(unidad);
+        }
+
+        return convertirADTO(insertOrUpdate(plato));
+    }
+
+    @Override
+    public List<PlatoDTO> filtrar(String nombre, Double precioMin, Double precioMax) {
+        return platoRepository.filtrar(nombre, precioMin, precioMax)
+                .stream()
+                .map(this::convertirADTO)
+                .toList();
     }
 
 }
