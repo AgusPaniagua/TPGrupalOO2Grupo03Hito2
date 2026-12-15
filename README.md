@@ -170,8 +170,8 @@ Los controladores REST están en el paquete `controllers/api` y se documentan y 
 
 | Integrante | Controlador | Endpoint | Descripción | PR |
 | :--- | :--- | :--- | :--- | :--- |
-| Fernando Fogonsa | `EmpleadoRestController` | `POST /api/empleados` | Alta de un empleado (COCINERO o CAJERO) asignado a una unidad de venta; crea su usuario con rol EMPLEADO y le envía las credenciales por mail | _(link al PR)_ |
-| Fernando Fogonsa | `EmpleadoRestController` | `GET /api/empleados` | Búsqueda de empleados. Filtros opcionales combinables: `festivalId`, `unidadId`, `nombre`, `apellido`, `tipo`, `turno`, `especialidad`, `antiguedadMinima`, `activo` | _(link al PR)_ |
+| Fernando Fogonsa | `EmpleadoRestController` | `POST /api/empleados` | Alta de un empleado (COCINERO o CAJERO) asignado a una unidad de venta; crea su usuario con rol EMPLEADO y le envía las credenciales por mail |  _([link](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/pull/33))_ |
+| Fernando Fogonsa | `EmpleadoRestController` | `GET /api/empleados` | Búsqueda de empleados. Filtros opcionales combinables: `festivalId`, `unidadId`, `nombre`, `apellido`, `tipo`, `turno`, `especialidad`, `antiguedadMinima`, `activo` | _([link](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/pull/33))_ |
 
 > Cada integrante agrega sus filas a esta tabla (controlador, endpoints y link al PR mergeado a `api-rest`).
 
