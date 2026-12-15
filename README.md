@@ -161,6 +161,22 @@ Run Configurations → pestaña **Environment** → *Add* (una entrada por varia
 
 ---
 
+## 🌐 ApiRest (Hito 3)
+
+Los controladores REST están en el paquete `controllers/api` y se documentan y prueban con Swagger:
+**http://localhost:8080/swagger-ui/index.html** (con la aplicación corriendo).
+
+### Detalle por integrante
+
+| Integrante | Controlador | Endpoint | Descripción | PR |
+| :--- | :--- | :--- | :--- | :--- |
+| Fernando Fogonsa | `EmpleadoRestController` | `POST /api/empleados` | Alta de un empleado (COCINERO o CAJERO) asignado a una unidad de venta; crea su usuario con rol EMPLEADO y le envía las credenciales por mail | _(link al PR)_ |
+| Fernando Fogonsa | `EmpleadoRestController` | `GET /api/empleados` | Búsqueda de empleados. Filtros opcionales combinables: `festivalId`, `unidadId`, `nombre`, `apellido`, `tipo`, `turno`, `especialidad`, `antiguedadMinima`, `activo` | _(link al PR)_ |
+
+> Cada integrante agrega sus filas a esta tabla (controlador, endpoints y link al PR mergeado a `api-rest`).
+
+---
+
 ## 🧪 Datos de prueba
 
 Ejecutar `scripts/datos_prueba_fer.sql` en MySQL **después de levantar la aplicación una vez** (Hibernate crea las tablas).
