@@ -172,6 +172,8 @@ Los controladores REST están en el paquete `controllers/api` y se documentan y 
 | :--- | :--- | :--- | :--- | :--- |
 | Fernando Fogonsa | `EmpleadoRestController` | `POST /api/empleados` | Alta de un empleado (COCINERO o CAJERO) asignado a una unidad de venta; crea su usuario con rol EMPLEADO y le envía las credenciales por mail |  _([link](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/pull/33))_ |
 | Fernando Fogonsa | `EmpleadoRestController` | `GET /api/empleados` | Búsqueda de empleados. Filtros opcionales combinables: `festivalId`, `unidadId`, `nombre`, `apellido`, `tipo`, `turno`, `especialidad`, `antiguedadMinima`, `activo` | _([link](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/pull/33))_ |
+| Agustin Paniagua | `PlatoRestController` | `POST /api/hito/platos` | Alta de un plato; permite asignarlo a una unidad de venta mediante `idUnidadDeVenta` | _([link](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/commit/db8b3774df61ff741faa5b6eca4a19f36f389edd))_ |
+| Agustin Paniagua | `PlatoRestController` | `GET /api/hito/platos` | Listado de platos con filtros opcionales por nombre, precio mínimo (`precioMin`) y precio máximo (`precioMax`) | _([link](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/commit/db8b3774df61ff741faa5b6eca4a19f36f389edd))_ |
 
 > Cada integrante agrega sus filas a esta tabla (controlador, endpoints y link al PR mergeado a `api-rest`).
 
