@@ -174,7 +174,8 @@ Los controladores REST están en el paquete `controllers/api` y se documentan y 
 | Fernando Fogonsa | `EmpleadoRestController` | `GET /api/empleados` | Búsqueda de empleados. Filtros opcionales combinables: `festivalId`, `unidadId`, `nombre`, `apellido`, `tipo`, `turno`, `especialidad`, `antiguedadMinima`, `activo` | _([link](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/pull/33))_ |
 | Agustin Paniagua | `PlatoRestController` | `POST /api/hito/platos` | Alta de un plato; permite asignarlo a una unidad de venta mediante `idUnidadDeVenta` | _([link](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/commit/db8b3774df61ff741faa5b6eca4a19f36f389edd))_ |
 | Agustin Paniagua | `PlatoRestController` | `GET /api/hito/platos` | Listado de platos con filtros opcionales por nombre, precio mínimo (`precioMin`) y precio máximo (`precioMax`) | _([link](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/commit/db8b3774df61ff741faa5b6eca4a19f36f389edd))_ |
-
+| Sergio Cadima | `UnidadRestController` | `POST /api/unidades` | Alta de una unidad de venta (FOOD_TRUCK o PUESTO_DESARMABLE) asociada a un festival y a un responsable existentes; valida el formato de los datos, que el festival y el responsable existan, que el responsable tenga rol RESPONSABLE y que el código único y la patente no estén repetidos | _([link](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/pull/32))_ |
+| Sergio Cadima | `UnidadRestController` | `GET /api/unidades` | Búsqueda de unidades de venta. Filtros opcionales combinables: `festivalId`, `nombreComercial`, `superficieMin` y `superficieMax` | _([link](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/pull/32))_ |
 > Cada integrante agrega sus filas a esta tabla (controlador, endpoints y link al PR mergeado a `api-rest`).
 
 ---
