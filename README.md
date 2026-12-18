@@ -160,32 +160,36 @@ Run Configurations → pestaña **Environment** → *Add* (una entrada por varia
 | Calculo rentabilidad neta entre fechas - calcula rentabilida entre dos fechas dadas | Sergio Cadima - PR: _([link](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/tree/CUCalculoRentabilidadNetaEntreFechasSergioCadima))_ |
 
 ---
-
 ## 🌐 ApiRest (Hito 3)
 
 Los controladores REST están en el paquete `controllers/api` y se documentan y prueban con Swagger:
 
-**[http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html)** (con la aplicación corriendo).
+**[Swagger UI](http://localhost:8080/swagger-ui/index.html)** (con la aplicación corriendo).
 
 ### Detalle por integrante
 
 | Integrante | Controlador | Endpoint | Descripción | PR |
 | :--- | :--- | :--- | :--- | :--- |
-| Fernando Fogonsa | `EmpleadoRestController` | `POST /api/empleados` | Alta de un empleado (COCINERO o CAJERO) asignado a una unidad de venta; crea su usuario con rol EMPLEADO y le envía las credenciales por mail | [PR #33](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/pull/33) |
-| Fernando Fogonsa | `EmpleadoRestController` | `GET /api/empleados` | Búsqueda de empleados. Filtros opcionales combinables: `festivalId`, `unidadId`, `nombre`, `apellido`, `tipo`, `turno`, `especialidad`, `antiguedadMinima`, `activo` | [PR #33](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/pull/33) |
+| Fernando Fogonsa | `EmpleadoRestController` | `POST /api/empleados` | Alta de un empleado (COCINERO o CAJERO) asignado a una unidad de venta; crea su usuario con rol EMPLEADO y le envía las credenciales por mail | [PR #35](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/pull/35) |
+| Fernando Fogonsa | `EmpleadoRestController` | `GET /api/empleados` | Búsqueda de empleados. Filtros opcionales combinables: `festivalId`, `unidadId`, `nombre`, `apellido`, `tipo`, `turno`, `especialidad`, `antiguedadMinima`, `activo` | [PR #35](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/pull/35) |
 | Sergio Cadima | `UnidadRestController` | `POST /api/unidades` | Alta de una unidad de venta (FOOD_TRUCK o PUESTO_DESARMABLE), con validaciones de festival, responsable, código único y patente | [PR #31](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/pull/31) |
 | Sergio Cadima | `UnidadRestController` | `GET /api/unidades` | Búsqueda de unidades de venta con filtros opcionales: `festivalId`, `nombreComercial`, `superficieMin` y `superficieMax` | [PR #32](https://github.com/AgusPaniagua/TPGrupalOO2Grupo03Hito2/pull/32) |
 
 > Cada integrante agrega sus filas a esta tabla (controlador, endpoints y link al PR mergeado a `api-rest`).
+
+## 🧪 Datos de prueba
+
 Ejecutar `scripts/datos_prueba_fer.sql` en MySQL **después de levantar la aplicación una vez** (Hibernate crea las tablas).
+
 Crea un festival activo hoy, una unidad con su responsable, empleados, platos y pedidos.
+
 Usuarios (contraseña `Test1234`; el usuario es el email completo): `julian.acosta@epicentro.com` (responsable), `lucia.fernandez@epicentro.com`, `martin.gomez@epicentro.com`, `camila.rodriguez@epicentro.com` (cajera) y `nicolas.sosa@epicentro.com` (cajero) como empleados. `facundo.herrera@epicentro.com` es un empleado dado de baja.
 
 ---
 
 ## 📁 Estructura del proyecto
- 
-```
+
+```text
 src/
 ├── main/
 │   ├── java/com/grupo3/tp_hito_2/   # Código fuente
@@ -193,4 +197,4 @@ src/
 │       └── application.properties   # Configuración (usa variables de entorno)
 └── test/                            # Tests
 pom.xml                              # Dependencias y configuración de Maven
-```
+``````
